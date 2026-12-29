@@ -11,7 +11,7 @@ from campus photos and an annotated satellite diagram.
 - Academic Buildings 1–4 in their real positions, with the green-domed
   Academic Building 2 complex
 - Main Gate, Gate 2 and Gate 3, central courtyard with two 8-point star
-  medallions, dirt field, Nazirpara Rd and Tortilla Food Rd
+  medallions, dirt field, Nazirpara Rd and the west/south road
 - Floating labels with show/hide toggle; tap a building or gate for an info
   card with camera fly-to
 - Top View, Reset View, Auto-Rotate, Fullscreen, north compass, and a

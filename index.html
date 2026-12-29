@@ -702,7 +702,7 @@
     lawn.geometry.computeVertexNormals();
   });
 
-  /* Dirt field west of Tortilla Food Rd. */
+  /* Dirt field west of the road. */
   var fieldTex = canvasTex(640, 880, function (ctx, W, H) {
     ctx.fillStyle = "#c2a67e"; ctx.fillRect(0, 0, W, H);
     speckle(ctx, W, H, 7000, ["#ac8f66", "#d3ba93", "#9c7f58", "#bfae8a"], 0.4, 6);
@@ -760,9 +760,9 @@
     return m;
   }
   road(340, 11, -10, -70, "nazirpara");        /* Nazirpara Rd, north */
-  road(10, 132, -53, -4, "tortilla");          /* Tortilla Food Rd, west */
-  road(190, 10, 18, 61, "tortilla");           /* Tortilla Food Rd, south */
-  road(10, 46, 96, 40, "tortilla");            /* south-east turn */
+  road(10, 132, -53, -4, "road");          /* the road, west */
+  road(190, 10, 18, 61, "road");           /* the road, south */
+  road(10, 46, 96, 40, "road");            /* south-east turn */
 
   /* Paved paths: main gate to courtyard, gate 2 apron. */
   var pathMat = std(0xd8c8a8, 0.95);
@@ -845,7 +845,7 @@
   building("b1", 7, 42, 108, 19, 19, 6, { roof: 0xa9a294, tanks: 4 });
   /* Academic Building 3 — north-west block, south of Nazirpara Rd. */
   building("b3", -16, -50, 68, 19, 17, 6, { roof: 0x9fb4b8, tanks: 3 });
-  /* Academic Building 4 — south-west, across Tortilla Food Rd. */
+  /* Academic Building 4 — south-west, across the road. */
   building("b4", -90, 50, 54, 30, 21, 7,
     { roof: 0xb5a894, wall: "#f6e3c8", wallDark: "#eccfa8", windows: true, tanks: 3 });
 
@@ -1154,7 +1154,7 @@
     for (z = -70; z <= 80; z += 32) {              /* east side */
       block(112 + rnd() * 14, z + rnd() * 8, 24, 23 + rnd() * 8, 12 + rnd() * 18);
     }
-    for (x = -60; x <= 130; x += 36) {             /* south of Tortilla Food Rd */
+    for (x = -60; x <= 130; x += 36) {             /* south of the road */
       block(x + rnd() * 8, 90 + rnd() * 16, 26 + rnd() * 10, 22, 11 + rnd() * 15);
     }
     for (z = -60; z <= 60; z += 34) {              /* far west */
@@ -1434,7 +1434,7 @@
   /* ---------- place data, labels, info ---------- */
   var PLACES = {
     b1: { tag: "Academic Building", title: "Academic Building 1",
-      text: "The long cream block along the south side of the courtyard, its arched balconies facing north across the pavers. Tortilla Food Rd runs behind it.",
+      text: "The long cream block along the south side of the courtyard, its arched balconies facing north across the pavers. The road runs behind it.",
       meta: ["South of courtyard", "Approx. 6 floors"],
       label: [7, 23.5, 42], focus: [7, 6, 42], dist: 130, ring: [7, 42], ringR: 30 },
     b2: { tag: "Academic Building", title: "Academic Building 2",
@@ -1446,7 +1446,7 @@
       meta: ["North-west", "Approx. 6 floors"],
       label: [-16, 21.5, -50], focus: [-16, 6, -50], dist: 125, ring: [-16, -50], ringR: 26 },
     b4: { tag: "Academic Building", title: "Academic Building 4",
-      text: "The tall block across Tortilla Food Rd to the south-west, standing south of the open field. Reached from the courtyard through Gate 2 and Gate 3.",
+      text: "The tall block across the road to the south-west, standing south of the open field. Reached from the courtyard through Gate 2 and Gate 3.",
       meta: ["South-west, across the road", "Approx. 7 floors"],
       label: [-90, 25.5, 50], focus: [-90, 7, 50], dist: 125, ring: [-90, 50], ringR: 24 },
     mainGate: { tag: "Gate", title: "Main Gate",
@@ -1454,19 +1454,19 @@
       meta: ["North entrance", "Nazirpara Rd"],
       label: [26, 12.5, -62], focus: [26, 3, -58], dist: 85, ring: [26, -62], ringR: 9 },
     gate2: { tag: "Gate", title: "Gate 2",
-      text: "The west gate on Tortilla Food Rd, at the courtyard's south-west entrance just north of Academic Building 1.",
-      meta: ["West entrance", "Tortilla Food Rd"],
+      text: "The west gate on the road, at the courtyard's south-west entrance just north of Academic Building 1.",
+      meta: ["West entrance", "Road"],
       label: [-47, 10.5, 26], focus: [-47, 3, 26], dist: 85, ring: [-47, 26], ringR: 8 },
     gate3: { tag: "Gate", title: "Gate 3",
-      text: "Directly across Tortilla Food Rd from Gate 2 — the entrance to the open field and the Academic Building 4 side of the campus.",
-      meta: ["Field entrance", "Tortilla Food Rd"],
+      text: "Directly across the road from Gate 2 — the entrance to the open field and the Academic Building 4 side of the campus.",
+      meta: ["Field entrance", "Road"],
       label: [-59, 10.5, 26], focus: [-59, 3, 26], dist: 85, ring: [-59, 26], ringR: 8 },
     courtyard: { tag: "Open Space", title: "Central Courtyard",
       text: "The heart of the campus: a broad paved court with red paver bands, two eight-point star medallions and lawn strips near the domed block.",
       meta: ["Two star medallions", "Paved court"],
       label: [-6, 4, -14], focus: [0, 2, 0], dist: 150, ring: [5, 0], ringR: 34 },
     field: { tag: "Open Space", title: "Open Field",
-      text: "The large open dirt field west of Tortilla Food Rd, north of Academic Building 4, entered through Gate 3.",
+      text: "The large open dirt field west of the road, north of Academic Building 4, entered through Gate 3.",
       meta: ["West of the road", "Dirt ground"],
       label: [-90, 4, -26], focus: [-90, 2, -14], dist: 140, ring: [-90, -14], ringR: 30 },
     nazirpara: { tag: "Road", title: "Nazirpara Rd",
@@ -1489,7 +1489,7 @@
     ["courtyard", "Courtyard", "area"],
     ["field", "Field", "area"],
     ["nazirpara", "Nazirpara Rd", "road"],
-    ["Road", "Road", "road"]
+    ["road", "Road", "road"]
   ];
 
   var labelLayer = document.getElementById("labels");
